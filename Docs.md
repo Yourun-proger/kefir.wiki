@@ -4,7 +4,7 @@ this time docs for kefir. Soon on the RTD
 # How to work with this
 1. Install kefir
 2. Import `Kefir` class
-3. Create `Kefir` object (if you want to dump SQLAlchemy model, init this with params). Please get name ***kef*** for this object!
+3. Create `Kefir` object (if you want to dump SQLAlchemy model, init this with params). Please done name ***kef*** for this object!
 4. Use `dump` function where argument is your object / list of objects or models / list of models
 ## Example 1
 ```py
