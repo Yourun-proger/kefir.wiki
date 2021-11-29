@@ -49,7 +49,7 @@ b = B('so true', a)
 dumped_a = kef.dump(a) # {'arg1': 'kefir is not bad!'}
 dumped_b = kef.dumP(b) # {'arg1': 'so true', 'a': {'arg1': 'kefir is not bad!'}}
 ```
-# Working with SQLAlchemy models
+# Dumping SQLAlchemy models
 The fact that kefir is like that is certainly cool, but more often you need to serialize SQLAlchemy models. It's easy, you need only setup `Kefir` object. 
 When creating an instance of the Kefir class, you need to fill in the following fields for normal operation:
 * *session* - object of your SQLALchemy session. I don't know what else i can add here: [
@@ -82,6 +82,8 @@ dumped_user = kef.dump(user)
               ]
 }
 ```
+## WARNING
+You can see [this](https://github.com/Yourun-proger/kefir/blob/main/kefir.py#L85) and [that](https://github.com/Yourun-proger/kefir/blob/main/kefir.py#L109) lines of code. This is not safe code and it allows for the possibility of SQL-injection. That's why you don't need to use my kefir in production now!!!
 # Working with Flask view-functions
 I really love Flask, so I made a special decorator - @dump_route, which converts the returned result to json. This can be useful for building APIs.
 Look at this example of using, what i copy-paste from docstring😏:
