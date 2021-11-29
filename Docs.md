@@ -90,10 +90,10 @@ def user_view(user_id):
 ```
 What we see here? Function returns a raw model, but this decorator changes it and dump to json the model.
 ## WARNING
-`@kef.dump_route` must be entre `@app.route` and view-func for correctly working!
+`@kef.dump_route` must be entre `@app.route` and view-func for correct work!
 ## Questions
 ### Where FastApi?
-I know what many of the developers love fast api and would like to have something similar. I'm working on it. Presumably it will be in 0.1.4 release.
+I know what many of the developers love fast api and would like to have something similar. I'm working on it. Presumably it will be in 0.1.4 release. However, in this case, something like `use_flask=True` or` use_fastapi=True` in `Kefir` class will be needed for this decorator to work correctly ... There are a lot of parameters. You need to make the `set_config` method.
 ### That is, it needs to be prescribed everywhere for each view-functions separately?
 Today, YES. I realized that this is inconvenient and stupid. Maybe I'll do something like `kef.use_app (app_instance)` that works for both Flask and Fast Api. This will probably not be expected soon. Closer to version 0.2
 # API
