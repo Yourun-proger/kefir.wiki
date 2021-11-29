@@ -19,16 +19,20 @@ env\Scripts\activate
 
 *NOTE*: On Unix-based OS use `source env\Scripts\activate`
 
-3. Install package
+3. Go to kefir directory
+
+`cd kefir`
+
+4. Install package
 
 `pip install -e .`
 
-4. You are the best! Thanks for download)
+5. You are the best! Thanks for download)
 # How to work with this?
 2. Import `Kefir` class
-3. Create `Kefir` object (if you want to dump SQLAlchemy model, create this [with params](https://github.com/Yourun-proger/kefir/wiki/Docs#atributtes)). Please done name ***kef*** for this object!
-4. Use `dump` function where argument is your object / list of objects or models / list of models
-## Simple Example 1
+3. Create `Kefir` object (if you want to dump SQLAlchemy model, create this [with params](https://github.com/Yourun-proger/kefir/wiki/Docs#attributes)). 3.1 Please give a name ***kef*** for this object! (no, really don’t give another name)
+4. Use `dump` function where argument is your object.
+## Simple Example
 ```py
 from kefir import Kefir
 kef = Kefir()
@@ -44,7 +48,7 @@ b = B('so true', a)
 dumped_a = kef.dump(a) # {'arg1': 'kefir is not bad!'}
 dumped_b = kef.dumP(b) # {'arg1': 'so true', 'a': {'arg1': 'kefir is not bad!'}}
 ```
-## Flask Example 2
+## Example #2
 ```py
 from my_models import db, User
 from kefir import Kefir
@@ -70,9 +74,31 @@ dumped_user = kef.dump(user)
               ]
 }
 ```
+# Working with SQLAlchemy models
+
+# Working with Flask view-functions
+I really love Flask, so I made a special decorator - @dump_route, which converts the returned result to json. This can be useful for building APIs.
+Look at this example of using, what i copy-paste from docstring:
+```py
+from my_models import User
+kef = Kefir(...)
+app = Flask(...)
+@app.route('/users/<int:user_id>')
+@kef.dump_route
+def user_view(user_id):
+    return User.query.get(user_id)
+```
+What we see here? Function returns a raw model, but this decorator changes it and dump to json the model.
+## WARNING
+`@kef.dump_route` must be entre `@app.route` and view-func for correctly working!
+## Questions
+### Where FastApi?
+I know what many of the developers love fast api and would like to have something similar. I'm working on it. Presumably it will be in 0.1.4 release.
+### That is, it needs to be prescribed everywhere for each view-functions separately?
+Today, YES. I realized that this is inconvenient and stupid. Maybe I'll do something like `kef.use_app (app_instance)` that works for both Flask and Fast Api. This will probably not be expected soon. Closer to version 0.2
 # API
 ## `Kefir` class
-### Atributtes
+### Attributes
 - *session* - object of your SQLAlchemy session. Can be a flask-sqlalchemy or **pure** SQLAlchemy session.
 - *objects* - dict, where key is tablename and value - class, that represent a table.
 - *rels* - dict, where key is tablename and value - list of tablenames related with this table and where this table is main in relations.
