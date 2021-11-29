@@ -102,13 +102,3 @@ What we see here? Function returns a raw model, but this decorator changes it an
 I know what many of the developers love fast api and would like to have something similar. I'm working on it. Presumably it will be in 0.1.4 release. However, in this case, something like `use_flask=True` or` use_fastapi=True` in `Kefir` class will be needed for this decorator to work correctly... There are a lot of parameters. I need to make the `set_config` method.
 ### That is, it needs to be prescribed everywhere for each view-functions separately?
 Today, YES. I realized that this is inconvenient and stupid. Maybe I'll do something like `kef.use_app(app_instance)` that works for both Flask and Fast Api. This will probably not be expected soon. Closer to version 0.2
-# API
-## `Kefir` class
-### Attributes
-- *session* - object of your SQLAlchemy session. Can be a flask-sqlalchemy or **pure** SQLAlchemy session.
-- *objects* - dict, where key is tablename and value - class, that represent a table.
-- *rels* - dict, where key is tablename and value - list of tablenames related with this table and where this table is main in relations.
-- *shorcuts* - dict, where key is tablename and value - string, another name for screening in dict.
-- *ignore* - dict, where key is tablename and value - list of tablenames for ignoring.
-### Methods
-- *dump* - function for dump your model or object to dict, where arg is your model or object to dict.
