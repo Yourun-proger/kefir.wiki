@@ -30,7 +30,8 @@ env\Scripts\activate
 5. You are the best! Thanks for download)
 # How to work with this?
 2. Import `Kefir` class
-3. Create `Kefir` object (if you want to dump SQLAlchemy model, create this [with params](https://github.com/Yourun-proger/kefir/wiki/Docs#attributes)). 3.1 Please give a name ***kef*** for this object! (no, really don’t give another name)
+3. Create `Kefir` object. 
+3.1 Please give a name ***kef*** for this object! (no, really don’t give another name)
 4. Use `dump` function where argument is your object.
 ## Simple Example
 ```py
@@ -48,15 +49,22 @@ b = B('so true', a)
 dumped_a = kef.dump(a) # {'arg1': 'kefir is not bad!'}
 dumped_b = kef.dumP(b) # {'arg1': 'so true', 'a': {'arg1': 'kefir is not bad!'}}
 ```
-## Example #2
+# Working with SQLAlchemy models
+The fact that kefir is like that is certainly cool, but more often you need to serialize SQLAlchemy models. It's easy, you need only setup `Kefir` object. 
+When creating an instance of the Kefir class, you need to fill in the following fields for normal operation:
+* *session* - object of your SQLALchemy session. I don't know what else i can add here: [
+* *objects* - dict, where key is name of table in database and value is class that represent a model.
+* *rels* - dict, where key is tablename and value is list of tablenames, where current tablename is main in relations with this tablenames
+* *ignore* - dict, where key is tablename and value is list of tablenames for ignore in parsing
+See this example:
 ```py
-from my_models import db, User
+from models import db, User, Order
 from kefir import Kefir
-kef = Kefir(session=db.session, objects={'users':User}, rels={'users':['orders']})
-user = User.query.get(1)
+kef = Kefir(session=db.session, objects={'users': User, 'orders': Order}, rels={'users':['orders']})
+user = User.query.get(1) # User(id=42, nickname='kefir_fun', mail='kefir@fun.mars')
 dumped_user = kef.dump(user)
 ```
-`dumped_user`:
+`dumped_user` will be like this:
 ```py
 {
     'id': 42,
@@ -74,11 +82,9 @@ dumped_user = kef.dump(user)
               ]
 }
 ```
-# Working with SQLAlchemy models
-
 # Working with Flask view-functions
 I really love Flask, so I made a special decorator - @dump_route, which converts the returned result to json. This can be useful for building APIs.
-Look at this example of using, what i copy-paste from docstring:
+Look at this example of using, what i copy-paste from docstring😏:
 ```py
 from my_models import User
 kef = Kefir(...)
@@ -90,12 +96,12 @@ def user_view(user_id):
 ```
 What we see here? Function returns a raw model, but this decorator changes it and dump to json the model.
 ## WARNING
-`@kef.dump_route` must be entre `@app.route` and view-func for correct work!
+`@kef.dump_route` must be enter `@app.route` and view-func for correct work!
 ## Questions
 ### Where FastApi?
-I know what many of the developers love fast api and would like to have something similar. I'm working on it. Presumably it will be in 0.1.4 release. However, in this case, something like `use_flask=True` or` use_fastapi=True` in `Kefir` class will be needed for this decorator to work correctly ... There are a lot of parameters. You need to make the `set_config` method.
+I know what many of the developers love fast api and would like to have something similar. I'm working on it. Presumably it will be in 0.1.4 release. However, in this case, something like `use_flask=True` or` use_fastapi=True` in `Kefir` class will be needed for this decorator to work correctly... There are a lot of parameters. I need to make the `set_config` method.
 ### That is, it needs to be prescribed everywhere for each view-functions separately?
-Today, YES. I realized that this is inconvenient and stupid. Maybe I'll do something like `kef.use_app (app_instance)` that works for both Flask and Fast Api. This will probably not be expected soon. Closer to version 0.2
+Today, YES. I realized that this is inconvenient and stupid. Maybe I'll do something like `kef.use_app(app_instance)` that works for both Flask and Fast Api. This will probably not be expected soon. Closer to version 0.2
 # API
 ## `Kefir` class
 ### Attributes
