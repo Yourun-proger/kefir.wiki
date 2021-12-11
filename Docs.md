@@ -40,7 +40,7 @@ Im glad what you installed my kefir
 from kefir import Kefir
 kef = Kefir()
 class A:
-    def __init__(self, arg1, a):
+    def __init__(self, arg1):
         self.arg1 = arg1
 class B:
     def __init__(self, arg1, a):
