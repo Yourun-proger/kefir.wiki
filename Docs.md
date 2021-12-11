@@ -103,9 +103,10 @@ Today, YES. I realized that this is inconvenient and stupid. Maybe I'll do somet
 Now this topic is quite popular and widely discussed. Most projects use them. I'm not going to do this because:
 1. Silly mistakes with type annotations that hinder the development of the project. Sometimes it can be very, very difficult to fix.
 2. Type-hints are needed to make it easier for any programmer to understand what's going on. There are no crazy abstractions and complex code in the code of my project. Sounds presumptuous, but look at the code for yourself. No annotations are needed here.
+
 Conclusion, i have nothing against [PEP 484](https://www.python.org/dev/peps/pep-0484/) and its ideas in principle, they have a right to exist. But not here)
 ## No requirements
-...
+This project uses pure Python and no more. There is no sqlalchemy in the dependencies, since you may not need it. If you dump alchemy models, it is assumed that it is already installed. An exception is thrown if you forgot to install Flask, but you are using `@dump_route` decorator.
 ## OOP based
 Why not just make an only dump function in the module, for example? It's easier! Initially (as you can see from the commits) I thought so too. 
 Now I understand that it will be inconvenient. In the future, kefir will have several specials. parameters to intelligently configure it for something specific or to simplify some routine things. It is worth adding that you may need to have several differently customized Kefir objects. Also, inside the class, I can more conveniently hide various small operations using private methods. Finally, it’s more convenient to structure all my work and expand the capabilities of kefir when i work on `Kefir` class.
