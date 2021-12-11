@@ -1,16 +1,17 @@
 Welcome to the kefir docs!
 
-this time docs for kefir. Soon on the RTD...
+This time docs for kefir. May be soon on the RTD...
 # What is it?
-***Kefir*** - new library for convert some complex/SQLAlchemy object to dict. It's easy to learn and setup
+***Kefir*** - new library for convert complex/SQLAlchemy object to python dict. It's easy to learn and setup.
 # I want to get it now!
 for installing follow this commands:
 
-1. Clone the kefir repo 
+## Clone the kefir repo 
 
 `git clone https://github.com/Yourun-proger/kefir.git`
 
-2. Create and activate virtual env
+This command just copy my repo to your project folder for installing kefir. Also you can upload a archive and continue work on plan
+## Create and activate virtual env
 
 ```bash
 python -m venv env
@@ -19,17 +20,19 @@ env\Scripts\activate
 
 *NOTE*: On Unix-based OS use `. env/bin/activate`
 
-3. Go to kefir directory
+## Go to kefir directory
 
 `cd kefir`
 
-4. Install package
+## Install package
 
 `pip install -e .`
 
-5. You are the best! Thanks for download)
+So far, there is no kefir on [PyPI](https://pypi.org/), so you need to install it in *editable* mode using the -e option, which installs my module into your virtual environment through its `setup.py` file
+## Thanks for download)
+Im glad what you installed my kefir
 # How to work with this?
-1. Import `Kefir` class
+1. Import `Kefir` class from kefir
 2. Create `Kefir` object. Please give a name ***kef*** for this object! (really don’t give another name, please)
 3. Use `dump` function where argument is your object.
 ## Simple Example
@@ -46,13 +49,13 @@ class B:
 a = A('kefir is not bad!')
 b = B('so true', a)
 dumped_a = kef.dump(a) # {'arg1': 'kefir is not bad!'}
-dumped_b = kef.dumP(b) # {'arg1': 'so true', 'a': {'arg1': 'kefir is not bad!'}}
+dumped_b = kef.dump(b) # {'arg1': 'so true', 'a': {'arg1': 'kefir is not bad!'}}
 ```
 # Dumping SQLAlchemy models
 The fact that kefir is like that is certainly cool, but more often you need to serialize SQLAlchemy models. It's easy.
 See this example:
 ```py
-from my_models import User, Order
+from my_models import User
 from kefir import Kefir
 kef = Kefir()
 user = User.query.get(1) # User(id=42, nickname='kefir_fun', mail='kefir@fun.mars')
