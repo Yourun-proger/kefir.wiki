@@ -17,7 +17,7 @@ python -m venv env
 env\Scripts\activate
 ```
 
-*NOTE*: On Unix-based OS use `source env\Scripts\activate`
+*NOTE*: On Unix-based OS use `. env/bin/activate`
 
 3. Go to kefir directory
 
@@ -29,10 +29,9 @@ env\Scripts\activate
 
 5. You are the best! Thanks for download)
 # How to work with this?
-2. Import `Kefir` class
-3. Create `Kefir` object. 
-3.1 Please give a name ***kef*** for this object! (no, really don’t give another name)
-4. Use `dump` function where argument is your object.
+1. Import `Kefir` class
+2. Create `Kefir` object. Please give a name ***kef*** for this object! (really don’t give another name, please)
+3. Use `dump` function where argument is your object.
 ## Simple Example
 ```py
 from kefir import Kefir
@@ -50,17 +49,12 @@ dumped_a = kef.dump(a) # {'arg1': 'kefir is not bad!'}
 dumped_b = kef.dumP(b) # {'arg1': 'so true', 'a': {'arg1': 'kefir is not bad!'}}
 ```
 # Dumping SQLAlchemy models
-The fact that kefir is like that is certainly cool, but more often you need to serialize SQLAlchemy models. It's easy, you need only setup `Kefir` object. 
-When creating an instance of the Kefir class, you need to fill in the following fields for normal operation:
-* *session* - object of your SQLALchemy session. I don't know what else i can add here: [
-* *objects* - dict, where key is name of table in database and value is class that represent a model.
-* *rels* - dict, where key is tablename and value is list of tablenames, where current tablename is main in relations with this tablenames
-* *ignore* - dict, where key is tablename and value is list of tablenames for ignore in parsing
+The fact that kefir is like that is certainly cool, but more often you need to serialize SQLAlchemy models. It's easy.
 See this example:
 ```py
-from models import db, User, Order
+from my_models import User, Order
 from kefir import Kefir
-kef = Kefir(session=db.session, objects={'users': User, 'orders': Order}, rels={'users':['orders']})
+kef = Kefir()
 user = User.query.get(1) # User(id=42, nickname='kefir_fun', mail='kefir@fun.mars')
 dumped_user = kef.dump(user)
 ```
@@ -82,14 +76,14 @@ dumped_user = kef.dump(user)
               ]
 }
 ```
-## WARNING
-You can see [this](https://github.com/Yourun-proger/kefir/blob/main/kefir.py#L85) and [that](https://github.com/Yourun-proger/kefir/blob/main/kefir.py#L109) lines of code. This is not safe code and it allows for the possibility of SQL-injection. That's why you don't need to use my kefir in production now!!!
+## NOTE
+It works good with pure alchemy models and with `flask-sqlalchemy` models too
 # Working with Flask view-functions
 I really love Flask, so I made a special decorator - @dump_route, which converts the returned result to json. This can be useful for building APIs.
-Look at this example of using, what i copy-paste from docstring😏:
+Look at this example of using, what i copy-pasted from docstring 😏:
 ```py
 from my_models import User
-kef = Kefir(...)
+kef = Kefir()
 app = Flask(...)
 @app.route('/users/<int:user_id>')
 @kef.dump_route
@@ -98,7 +92,6 @@ def user_view(user_id):
 ```
 What we see here? Function returns a raw model, but this decorator changes it and dump to json the model.
 ## WARNING
-`@kef.dump_route` must be enter `@app.route` and view-func for correct work!
-## Questions
-### That is, it needs to be prescribed everywhere for each view-functions separately?
-Today, YES. I realized that this is inconvenient and stupid. Maybe I'll do something like `kef.use_app(app_instance)` that works for both Flask and Fast Api. This will probably not be expected soon. Closer to version 0.2
+`@kef.dump_route` must be enter `@app.route` and view-function for correct work!
+## That is, it needs to be prescribed everywhere for each view-functions separately?
+Today, YES. I realized that this is inconvenient and stupid. Maybe I'll do something like `kef.use_app(app_instance)` that works for both Flask. This will probably not be expected soon. Closer to version 0.2
