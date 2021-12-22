@@ -52,7 +52,7 @@ dumped_a = kef.dump(a) # {'arg1': 'kefir is not bad!'}
 dumped_b = kef.dump(b) # {'arg1': 'so true', 'a': {'arg1': 'kefir is not bad!'}}
 ```
 # Dumping SQLAlchemy models
-The fact that kefir is like that is certainly cool, but more often you need to serialize SQLAlchemy models. It's easy.
+Kefir can serialize custom object, but more often you need to serialize SQLAlchemy models. It's easy.
 See this example:
 ```py
 from my_models import User
@@ -81,19 +81,85 @@ dumped_user = kef.dump(user)
 ```
 ## NOTE
 It works good with pure alchemy models and with `flask-sqlalchemy` models too
+# Using `Reprs`
+## Reasons
+The fact that kefir can do it conveniently and quickly. But still, in most cases, it is necessary to have a dict representation that is different from the original model, its customized version. To do this, you need to create your own view using Repr (a bit like `Schema`).
+## What you can do in your `Repr`
+1. Declare fields to be ignored.
+This really may be needed, for example, to hide some data from the client.
+2. Change the names of the fields in the summary view.
+This can be very convenient and time-saving. Imagine you have a `Note` class that has a` desc` attribute. You would like the field to be named `description. If not for kefir, then in this case you would have to rename the attribute itself in the class and in **ALL** places where it is used, which can be a long and tedious process.
+3. Change field values.
+Customize them in some way, in order to make the conclusion more convenient, more accurate, etc.
+4. Validation.
+A really important aspect that helps the developer understand the problem in his data, as well as show the client that his input is incorrect.
+## Using this
+### Exposition
+Okay. We have a sqlalchemy model `User`:
+```py
+class User(Base):
+    __tablename__ = 'users'
+    id = Column(Integer, primary_key=True)
+    mail = Column(String)
+    password_hash = Column(String)
+    orders = relationship('Order', back_populates='user')
+```
+We work on some API. We need to make `GET /users/<int:user_id>` endpoint, that return an `User` object like this:
+```json
+{
+  "email": "liam.bolb@bob",
+  "orders": [{"address": "la rue",
+             "date": "26.01.2021",
+             "price": 42,
+            },
+            {"address": "la rue number two",
+             "date": "01.01.2020",
+             "price": 42,
+            }]
+}
+```
+### Code Right Now!
+This is `UserRepr` code:
+```py
+from kefir import Repr
+
+class UserRepr(Repr):
+    ignore = ['password_hash']
+    names_map = {
+        'mail': 'email'
+    }
+    look = ['email]
+    validate = ['email']
+    def look_email(mail_addr):
+        return mail_addr[::-1]
+    def validate_email(mail_addr):
+        assert '@' in mail_addr, "invalid email address!"
+```
+Yes, that's all! Let's take a closer look...
+### About fields
+* `ignore` - list of attrs names for ignoring.
+* `names_map` - dict, where key - attrname, value - new name in representation.
+#### WARNING
+When you change name in names_map, you need use new name in `validate` and `look` fields and functions!!
+* `look` - list of attrs names for format it on representation
+* `validate` - list of attrs names for validation
+
+For all in `look` and `validate`, you need to create function like this format: `validate_<name>` or `look_<name>`!
+### More about validation
+...
 # Working with Flask view-functions
 I really love Flask, so I made a special decorator - @dump_route, which converts the returned result to json. This can be useful for building APIs.
 Look at this example of using, what i copy-pasted from docstring 😏:
 ```py
-from my_models import User
-kef = Kefir()
+from models import User
+kef = Kefir(...)
 app = Flask(...)
 @app.route('/users/<int:user_id>')
 @kef.dump_route
 def user_view(user_id):
     return User.query.get(user_id)
 ```
-What we see here? Function returns a raw model, but this decorator changes it and dump to json the model.
+What we see here? Function returns a raw sqlalchemy model, but this decorator changes it and dump to json this model.
 ## WARNING
 `@kef.dump_route` must be enter `@app.route` and view-function for correct work!
 ## That is, it needs to be prescribed everywhere for each view-functions separately?
