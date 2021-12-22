@@ -8,7 +8,9 @@ for installing follow this commands:
 
 ## Clone the kefir repo 
 
-`git clone https://github.com/Yourun-proger/kefir.git`
+```bash
+git clone https://github.com/Yourun-proger/kefir.git
+```
 
 This command just copy my repo to your project folder for installing kefir. Also you can upload a archive and continue work on plan
 ## Create and activate virtual env
@@ -22,11 +24,15 @@ env\Scripts\activate
 
 ## Go to kefir directory
 
-`cd kefir`
+```bash
+cd kefir
+```
 
 ## Install package
 
-`pip install -e .`
+```bash
+pip install -e .
+```
 
 So far, there is no kefir on [PyPI](https://pypi.org/), so you need to install it in *editable* mode using the -e option, which installs my module into your virtual environment through its `setup.py` file
 ## Thanks for download)
