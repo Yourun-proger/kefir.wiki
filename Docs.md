@@ -128,12 +128,15 @@ class UserRepr(Repr):
     names_map = {
         'mail': 'email'
     }
-    look = ['email]
+    look = ['email']
     validate = ['email']
+
     def look_email(mail_addr):
         return mail_addr[::-1]
+
     def validate_email(mail_addr):
         assert '@' in mail_addr, "invalid email address!"
+
 ```
 Yes, that's all! Let's take a closer look...
 ### About fields
@@ -146,7 +149,12 @@ When you change name in names_map, you need use new name in `validate` and `look
 
 For all in `look` and `validate`, you need to create function like this format: `validate_<name>` or `look_<name>`!
 ### More about validation
-...
+For validation you always write function with `assert` statement. If you want custom message about not validate result, you need to add after this statement string with your message
+## Connect with `Kefir` class
+That's easy. When you initialize your kefir object just write:
+```py
+kef = Kefir(represents={MyClass:MyClassRepr})
+```
 # Working with Flask view-functions
 I really love Flask, so I made a special decorator - @dump_route, which converts the returned result to json. This can be useful for building APIs.
 Look at this example of using, what i copy-pasted from docstring 😏:
