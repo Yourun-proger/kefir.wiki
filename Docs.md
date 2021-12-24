@@ -161,6 +161,20 @@ That's easy. Just write:
 ```py
 kef = Kefir(represents={User:UserRepr})
 ```
+## Converting to `JSON`
+Kefir does not convert objects and models to json, it converts them to dictionary. Further conversion depends on the user using regular python tools - the `json` module or external new libraries. It is worth noting that specifically for Flask, [there is a decorator](https://github.com/Yourun-proger/kefir/wiki/Docs#working-with-flask-view-functions) that converts a raw object or model to json, but only for a web view, since Flask does not allow the dictionary to be passed as a return object of view-function. Although it is worth noting that thanks to [this patch](https://github.com/pallets/flask/pull/3111) in **1.1.0 version**, this is possible and you can write like this:
+```py
+@app.route(...)
+def view_func(...):
+    return {'ping': 'pong'}
+```
+and hence like this:
+```py
+@app.route(...)
+def view_func(...):
+    return kef.dump(some)
+```
+Although under the hood here the flask simply uses `jsonify`, which in this case is similar to using `json.dumps` in the kefir decorator.
 # Working with Flask view-functions
 I really love Flask, so I made a special decorator - @dump_route, which converts the returned result to json. This can be useful for building APIs.
 Look at this example of using, what i copy-pasted from docstring 😏:
