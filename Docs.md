@@ -174,7 +174,7 @@ and hence like this:
 def view_func(...):
     return kef.dump(some)
 ```
-Although under the hood here the flask simply uses `jsonify`, which in this case is similar to using `json.dumps` in the kefir decorator.
+Although under the hood here the flask simply [uses `jsonify`](https://github.com/pallets/flask/blob/main/src/flask/app.py#L1708), which in this case is similar to using `json.dumps` in the kefir decorator.
 # Working with Flask view-functions
 I really love Flask, so I made a special decorator - @dump_route, which converts the returned result to json. This can be useful for building APIs.
 Look at this example of using, what i copy-pasted from docstring 😏:
