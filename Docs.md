@@ -176,8 +176,10 @@ def user_view(user_id):
 What we see here? Function returns a raw sqlalchemy model, but this decorator changes it and dump to json this model.
 ## WARNING
 `@kef.dump_route` must be enter `@app.route` and view-function for correct work!
+## Where is `FastAPI` support?
+I know that many people like to use `FastAPI` and would like to see something like this, instead of pydantic-models. I do not know how realizable it is at all, but i will try to do it (i will clarify how much it is tied to `pydantic`). Let's see.
 ## That is, it needs to be prescribed everywhere for each view-functions separately?
-Today, YES. I realized that this is inconvenient and stupid. Maybe I'll do something like `kef.use_app(app_instance)` that works for both Flask. This will probably not be expected soon. Closer to version 0.2
+Today, YES. I realized that this is inconvenient and stupid. Maybe I'll do something like `kef.use_app(app_instance)` that works for both Flask and may be for FastAPI too. This will probably not be expected soon. Closer to version 0.2
 # Design aspects
 ## No typehints
 Now this topic is quite popular and widely discussed. Most projects use them. I'm not going to do this because:
