@@ -155,11 +155,11 @@ When you change name in names_map, you need use new name in `validate` and `look
 
 For all in `look` and `validate`, you need to create function like this format: `validate_<name>` or `look_<name>`!
 ### More about validation
-For validation you always write function with `assert` statement. If you want custom message about not validate result, you need to add after this statement string with your message
+For validation you always write function with `assert` statement. If you want custom message about not valide result, you need to add after this statement string with your message
 ## Connect with `Kefir` class
-That's easy. When you initialize your kefir object just write:
+That's easy. Just write:
 ```py
-kef = Kefir(represents={MyClass:MyClassRepr})
+kef = Kefir(represents={User:UserRepr})
 ```
 # Working with Flask view-functions
 I really love Flask, so I made a special decorator - @dump_route, which converts the returned result to json. This can be useful for building APIs.
