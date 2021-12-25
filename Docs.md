@@ -114,6 +114,7 @@ We work on some API. We need to make `GET /users/<int:user_id>` endpoint, that r
 ```json
 {
   "email": "liam.bolb@bob",
+  "url": "api/users/1024",
   "orders": [{"address": "la rue",
              "date": "26.01.2021",
              "price": 42,
@@ -134,6 +135,9 @@ class UserRepr(Repr):
     names_map = {
         'mail': 'email'
     }
+    extra = {
+        'url': 'api/users/<id>'
+    }
     look = ['email']
     validate = ['email']
 
@@ -147,6 +151,9 @@ class UserRepr(Repr):
 Yes, that's all! Let's take a closer look...
 ### About fields
 * `ignore` - list of attrs names for ignoring.
+* `extra` - dict, where key - name of new attr, value - string.
+#### Using object variable in `extra` field
+Very often it is necessary to form a new field using the values of the existing ones. It's easy to build in. You just need to write the name of the attribute, framed on both sides `<` and `>` like in code example
 * `names_map` - dict, where key - attrname, value - new name in representation.
 #### WARNING
 When you change name in names_map, you need use new name in `validate` and `look` fields and functions!!
@@ -156,7 +163,7 @@ When you change name in names_map, you need use new name in `validate` and `look
 For all in `look` and `validate`, you need to create function like this format: `validate_<name>` or `look_<name>`!
 ### More about validation
 For validation you always write function with `assert` statement. If you want custom message about not valide result, you need to add after this statement string with your message
-## Connect with `Kefir` class
+### Connect with `Kefir` class
 That's easy. Just write:
 ```py
 kef = Kefir(represents={User:UserRepr})
