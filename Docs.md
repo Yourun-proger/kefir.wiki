@@ -1,8 +1,20 @@
-Welcome to the kefir docs!
+# Welcome to the kefir docs!
 
 This time docs for kefir. May be soon on the RTD...
+
+Here you can find useful information about Kefir: its use, philosophy, pros and cons
 # What is it?
-***Kefir*** - new library for convert complex/SQLAlchemy object to python dict. It's easy to learn and setup.
+***Kefir*** - new framework for convert complex/SQLAlchemy object to python dict. It's easy to learn and setup.
+# It's cool, but there are already `marshmallow` and `pydantic`...
+Yes, but there are some differences in my framework (whether this is a plus or a minus - it's up to you!).
+1. It is ~ 3 times faster than marshmallow! See [benchmark](https://github.com/Yourun-proger/kefir/blob/main/benchmark.py).
+2. Its syntax is clearer, simplifies routine work in many ways. Sometimes you don't even need to do anything extra, just use a `dump` function
+3. It uses OOP. More [here](https://github.com/Yourun-proger/kefir/wiki/Docs#oop-based)
+4. There is [support for Flask out of the box](https://github.com/Yourun-proger/kefir/wiki/Docs#working-with-flask-view-functions)
+
+*True, so far he does not know how to deserialize data (convert python dict to object), but it will be added soon (26.12.2021)*
+
+Nevertheless, along with other packages, he knows how to customize the output, format fields, change names and perform validation.
 # I want to get it now!
 for installing follow this commands:
 
