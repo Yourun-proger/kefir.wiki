@@ -2,7 +2,7 @@
 
 This time docs for kefir. May be soon on the RTD...
 
-Here you can find useful information about Kefir: its use, philosophy, pros and cons
+Here you can find useful information about `Kefir`: using, philosophy, pros and cons
 # What is it?
 ***Kefir*** - new framework for convert complex/SQLAlchemy object to python dict. It's easy to learn and setup.
 # It's cool, but there are already `marshmallow` and `pydantic`...
