@@ -250,7 +250,7 @@ def create_model():
     return {"Created": "OK"}, 201
 ```
 Things get more complicated if there are nested dictionaries inside a given dictionary. Kefir perceives this as some description of another nested object. We can try to turn such a dictionary into an object:
-```
+```py
 class A:
     def __init__(self, attr):
         self.attr = attr
@@ -261,9 +261,9 @@ class B:
         self.a_obj = a_obj
 kef.load({'attr':42, 'a_obj':{'attr':1000}}, B)
 >>> NeedReprException
-What we need to do?
 ```
-#Design aspects
+What we need to do?
+# Design aspects
 ## No typehints
 Now this topic is quite popular and widely discussed. Most projects use them. I'm not going to do this because:
 1. Silly mistakes with type annotations that hinder the development of the project. Sometimes it can be very, very difficult to fix.
