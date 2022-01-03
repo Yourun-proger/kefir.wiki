@@ -5,7 +5,7 @@ This time docs for kefir. May be soon on the RTD...
 Here you can find useful information about `Kefir`: using, philosophy, pros and cons
 # What is it?
 ***Kefir*** - new framework for convert complex/SQLAlchemy object to python dict (dumping) and . It's easy to learn and setup.
-# It's cool, but there are already `marshmallow`, `pydantic`e.t.c.
+# It's cool, but there are already `marshmallow`, `pydantic` e.t.c.
 Yes, but there are some differences in my framework (whether this is a plus or a minus - it's up to you!).
 1. It is ~ 3 times faster than marshmallow! See [benchmark](https://github.com/Yourun-proger/kefir/blob/main/benchmark.py).
 2. Its syntax is clearer, simplifies routine work in many ways. Sometimes you don't even need to do anything extra
@@ -211,7 +211,7 @@ I know that many people like to use `FastAPI` and would like to see something li
 ## That is, it needs to be prescribed everywhere for each view-functions separately?
 Today, YES. I realized that this is inconvenient and stupid. Maybe I'll do something like `kef.use_app(app_instance)` that works for both Flask and may be for FastAPI too. This will probably not be expected soon. Closer to version 0.2
 # Deserialization
-Also, using kefir, you can turn a dictionary into an object (deserialize). It's not too hard
+Also, using kefir, you can turn a dictionary into an object (deserialization). It's not too hard
 ## `Load` function
 To do this, you need to use `kef.load` function like this:
 ```py
@@ -259,10 +259,101 @@ class B:
     def __init__(self, attr, a_obj):
         self.attr = attr
         self.a_obj = a_obj
-kef.load({'attr':42, 'a_obj':{'attr':1000}}, B)
->>> NeedReprException
+print(kef.load({'attr':42, 'a_obj':{'attr':1000}}, B))
+>>> 
+Traceback (most recent call last):
+  File "xxx.py", line 13, in <module>
+    print(kef.load({'attr':4, 'a':{'attr':2}}, B))
+  File "x/x/x/xxx.py", line 138, in load
+    raise NeedReprException(
+kefir.NeedReprException:
+This object with the nested data.
+Add Repr for <class '__main__.B'> class!
+In Repr, `a` field must be added to `loads` dict
 ```
-What we need to do?
+Kefir threw an exception! What we need to do? 
+
+Actually what is written in the exception)
+
+Let's clarify.
+### Little note
+I thought for a long time about implementing this in kefir, and what is described below happened. I had a lot of thoughts about this, i wanted to make my implementation smart, i had another idea: check `globals()` or `kef.represents` and look for classes with a name similar to the name, otherwise raise an exception. I don’t know, I thought this was a bad idea and the explicit designation in `loads` seemed to me the best option. What we have now is perhaps not bad, but i'll try to find a better way, or i'll leave it as it is.
+## Add nested objects support with `Reprs`
+### NOTE!
+If you have not read the section [about Reprs](https://github.com/Yourun-proger/kefir/wiki/Docs#using-reprs), read it for understanding.
+### `Loads` field
+To enable the kefir to correctly transform nested dictionaries, you need to create a Repr class, in which it is necessary to create a field `loads` - a dictionary, where the key is the name of the field in the class, and the value is the class itself, into which you need to convert the nested dictionary.
+
+The updated code will look like this:
+```diff
+class A:
+    def __init__(self, attr):
+        self.attr = attr
+
+class B:
+    def __init__(self, attr, a_obj):
+        self.attr = attr
+        self.a_obj = a_obj
+
++ class BRepr(Repr):
++     loads = {'a_obj': A}
++
+print(kef.load({'attr':42, 'a_obj':{'attr':1000}}, B)) # B(42, A(1000))
+```
+It's simple, but you need to make a few clarifications.
+## Remarks about this function
+1. Exactly the same behavior with `dump` method, when `names_map` is declared. This is only important if you are using sqlalchemy models where correct naming is important.
+2. Validation occurs before the final creation of the object. If any of the passed values is invalid, a `DeserializationException` exception is thrown.
+# Correct handling of `datetime.datetime` values
+This is a very common type for working with date and time, but its (de)serialization is a separate item for documentation, since there are fundamental differences from the other
+## Serialize it
+During serialization, Kefir automatically formats the `datetime.datetime` object in accordance with the variable in the `datetime_format `of the `Repr` class, or in the absence of `Repr` in the class, the same variable of the Kefir class object. In both cases, the default is *% d.% M.% Y*
+
+That is:
+kefir at the beginning tries to find `repr.datetime_format`, otherwise it gives the value `kef.datetime_format`
+
+For example:
+```py
+class A:
+    def __init__(self, x, date):
+        self.x = x
+        self.date = date
+
+a = A(42, datetime.datetime.now())
+print(kef.dump(a))
+>>> {'x': 42, 'date': '20.11.2011'}
+```
+Or:
+```py
+class B:
+    def __init__(self, arg, date):
+        self.arg = arg
+        self.date = date
+
+class BRepr(Repr):
+    names_map = {'date': 'year'}
+    loads = {'year': datetime.datetime}
+    datetime_format = '%Y'
+
+b = B('string', datetime.datetime.today())
+print(kef.dump(b))
+>>> {'arg': 'string', 'date': 2021}
+```
+## Deserialization
+It's no more complicated than [deserializing complex objects](). In the Repr class in the dictionary `loads`, you need to create a key-value pair, where the key is the name of the field that needs to be converted to `datetime.datetime`, and the value is, in fact, the `datetime.datetime` class. Since `Repr` is used, its value `datetime_format` is also used.
+Demonstration:
+```py
+class A:
+    def __init__(self, i_have_only_date_for_demo):
+        self.date = i_have_only_date_for_demo
+
+class ARepr(Repr):
+    loads = {'date': datetime.datetime}
+
+print(kef.load({'date':'21.12.2112'}, A))
+>>> A(datetime.datetime(2112, 12, 21))
+```
+Ta-da!
 # Design aspects
 ## No typehints
 Now this topic is quite popular and widely discussed. Most projects use them. I'm not going to do this because:
@@ -275,3 +366,5 @@ This project uses pure Python and no more. There is no sqlalchemy in the depende
 ## OOP based
 Why not just make an only dump function in the module, for example? It's easier! Initially (as you can see from the commits) I thought so too. 
 Now I understand that it will be inconvenient. In the future, kefir will have several specials. parameters to intelligently configure it for something specific or to simplify some routine things. It is worth adding that you may need to have several differently customized Kefir objects. Also, inside the class, I can more conveniently hide various small operations using private methods. Finally, it’s more convenient to structure all my work and expand the capabilities of kefir when i work on `Kefir` class.
+# About documentation
+I tried very hard while writing this, but I find the documentation very illogical and difficult to understand. I hope you leave your feedback on the documentation [here](https://github.com/Yourun-proger/kefir/discussions/3) to help me improve it or even rewrite some of its fragments. Also, in the near future i want to write a separate tutorial on kefir, in which I will touch upon all aspects of its use (01/03/2022) When I do, I will attach a link. Soon!
