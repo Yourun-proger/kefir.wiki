@@ -351,7 +351,7 @@ class ARepr(Repr):
     loads = {'date': datetime.datetime}
 
 print(kef.load({'date':'21.12.2112'}, A))
->>> A(datetime.datetime(2112, 12, 21))
+>>> A(datetime.datetime(2112, 12, 21, 0, 0))
 ```
 Ta-da!
 # Design aspects
@@ -365,6 +365,6 @@ Conclusion, i have nothing against [PEP 484](https://www.python.org/dev/peps/pep
 This project uses pure Python and no more. There is no sqlalchemy in the dependencies, since you may not need it. If you dump alchemy models, it is assumed that it is already installed. An exception is thrown if you forgot to install Flask, but you are using `@dump_route` decorator.
 ## OOP based
 Why not just make an only dump function in the module, for example? It's easier! Initially (as you can see from the commits) I thought so too. 
-Now I understand that it will be inconvenient. In the future, kefir will have several specials. parameters to intelligently configure it for something specific or to simplify some routine things. It is worth adding that you may need to have several differently customized Kefir objects. Also, inside the class, I can more conveniently hide various small operations using private methods. Finally, it’s more convenient to structure all my work and expand the capabilities of kefir when i work on `Kefir` class.
+Now i understand that it will be inconvenient. In the future, kefir will have several specials. parameters to intelligently configure it for something specific or to simplify some routine things. It is worth adding that you may need to have several differently customized Kefir objects. Also, inside the class, i can more conveniently hide various small operations using private methods. Finally, it’s more convenient to structure all my work and expand the capabilities of kefir when i work on `Kefir` class.
 # About documentation
-I tried very hard while writing this, but I find the documentation very illogical and difficult to understand. I hope you leave your feedback on the documentation [here](https://github.com/Yourun-proger/kefir/discussions/3) to help me improve it or even rewrite some of its fragments. Also, in the near future i want to write a separate tutorial on kefir, in which I will touch upon all aspects of its use (01/03/2022) When I do, I will attach a link. Soon!
+I tried very hard while writing this, but I find the documentation very illogical and difficult to understand. I hope you leave your feedback on the documentation [here](https://github.com/Yourun-proger/kefir/discussions/3) to help me improve it or even rewrite some of its fragments. Also, in the near future i want to write a separate tutorial on kefir, in which I will touch upon all aspects of its use (01/03/2022) When i do it, i will attach a link. Soon!
