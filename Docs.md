@@ -4,17 +4,14 @@ This time docs for kefir. May be soon on the RTD...
 
 Here you can find useful information about `Kefir`: using, philosophy, pros and cons
 # What is it?
-***Kefir*** - new framework for convert complex/SQLAlchemy object to python dict. It's easy to learn and setup.
-# It's cool, but there are already `marshmallow` and `pydantic`...
+***Kefir*** - new framework for convert complex/SQLAlchemy object to python dict (dumping) and . It's easy to learn and setup.
+# It's cool, but there are already `marshmallow`, `pydantic`e.t.c.
 Yes, but there are some differences in my framework (whether this is a plus or a minus - it's up to you!).
 1. It is ~ 3 times faster than marshmallow! See [benchmark](https://github.com/Yourun-proger/kefir/blob/main/benchmark.py).
-2. Its syntax is clearer, simplifies routine work in many ways. Sometimes you don't even need to do anything extra, just use a `dump` function
+2. Its syntax is clearer, simplifies routine work in many ways. Sometimes you don't even need to do anything extra
 3. It uses OOP. More [here](https://github.com/Yourun-proger/kefir/wiki/Docs#oop-based)
 4. There is [support for Flask out of the box](https://github.com/Yourun-proger/kefir/wiki/Docs#working-with-flask-view-functions)
 
-*True, so far he does not know how to deserialize data (convert python dict to object), but it will be added soon (26.12.2021)*
-
-Nevertheless, along with other packages, he knows how to customize the output, format fields, change names and perform validation.
 # I want to get it now!
 for installing follow this commands:
 
@@ -213,7 +210,53 @@ What we see here? Function returns a raw sqlalchemy model, but this decorator ch
 I know that many people like to use `FastAPI` and would like to see something like this, instead of pydantic-models. I do not know how realizable it is at all, but i will try to do it (i will clarify how much it is tied to `pydantic`). Let's see.
 ## That is, it needs to be prescribed everywhere for each view-functions separately?
 Today, YES. I realized that this is inconvenient and stupid. Maybe I'll do something like `kef.use_app(app_instance)` that works for both Flask and may be for FastAPI too. This will probably not be expected soon. Closer to version 0.2
-# Design aspects
+# Deserialization
+Also, using kefir, you can turn a dictionary into an object (deserialize). It's not too hard
+## `Load` function
+To do this, you need to use `kef.load` function like this:
+```py
+kef.load(some_dict, some_cls)
+```
+See simple example:
+```py
+from kefir import Kefir
+
+class A:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+kef = Kefir()
+new_a_object = kef.load({'x':42,'y':'kefir'}, A) # A(x=42, y='kefir')
+```
+In this case this is similarly with:
+```py
+dct = {'x':42, 'y':'kefir'}
+new_a_object = A(**dct)
+```
+Or with this:
+```py
+values = [42, 'kefir']
+new_a_object = A(*values)
+```
+This also works for alchemy models:
+```py
+@app.route('/create_new/', methods=['POST'])
+def create_model():
+    dct = request.json
+    model = kef.load(dct, Model)  # similar with Model(**dct)
+    session.add(model)
+    session.commit()
+    return {"Created": "OK"}, 201
+```
+Things get more complicated if there are nested dictionaries inside a given dictionary. Kefir perceives this as some description of another nested object. We can try to turn such a dictionary into an object:
+```
+class A:
+    def __init__(self, attr):
+        self.attr = attr
+
+clas  #
+eDsign aspects
 ## No typehints
 Now this topic is quite popular and widely discussed. Most projects use them. I'm not going to do this because:
 1. Silly mistakes with type annotations that hinder the development of the project. Sometimes it can be very, very difficult to fix.
