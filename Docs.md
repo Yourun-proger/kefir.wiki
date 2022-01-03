@@ -255,8 +255,15 @@ class A:
     def __init__(self, attr):
         self.attr = attr
 
-clas  #
-eDsign aspects
+class B:
+    def __init__(self, attr, a_obj):
+        self.attr = attr
+        self.a_obj = a_obj
+kef.load({'attr':42, 'a_obj':{'attr':1000}}, B)
+>>> NeedReprException
+What we need to do?
+```
+#Design aspects
 ## No typehints
 Now this topic is quite popular and widely discussed. Most projects use them. I'm not going to do this because:
 1. Silly mistakes with type annotations that hinder the development of the project. Sometimes it can be very, very difficult to fix.
