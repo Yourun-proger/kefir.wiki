@@ -337,10 +337,11 @@ class BRepr(Repr):
 
 b = B('string', datetime.datetime.today())
 print(kef.dump(b))
->>> {'arg': 'string', 'date': 2021}
+>>> {'arg': 'string', 'year': 2021}
 ```
+It is worth noting that here we essentially replaced the look function for the "date" field, which looks simpler
 ## Deserialization
-It's no more complicated than [deserializing complex objects](). In the Repr class in the dictionary `loads`, you need to create a key-value pair, where the key is the name of the field that needs to be converted to `datetime.datetime`, and the value is, in fact, the `datetime.datetime` class. Since `Repr` is used, its value `datetime_format` is also used.
+It's no more complicated than [deserializing complex objects](https://github.com/Yourun-proger/kefir/wiki/Docs#deserialization). In the Repr class in the dictionary `loads`, you need to create a key-value pair, where the key is the name of the field that needs to be converted to `datetime.datetime`, and the value is, in fact, the `datetime.datetime` class. Since `Repr` is used, its value `datetime_format` is also used.
 Demonstration:
 ```py
 class A:
@@ -353,7 +354,7 @@ class ARepr(Repr):
 print(kef.load({'date':'21.12.2112'}, A))
 >>> A(datetime.datetime(2112, 12, 21, 0, 0))
 ```
-Ta-da!
+Not bad, right?
 # Design aspects
 ## No typehints
 Now this topic is quite popular and widely discussed. Most projects use them. I'm not going to do this because:
@@ -366,5 +367,14 @@ This project uses pure Python and no more. There is no sqlalchemy in the depende
 ## OOP based
 Why not just make an only dump function in the module, for example? It's easier! Initially (as you can see from the commits) I thought so too. 
 Now i understand that it will be inconvenient. In the future, kefir will have several specials. parameters to intelligently configure it for something specific or to simplify some routine things. It is worth adding that you may need to have several differently customized Kefir objects. Also, inside the class, i can more conveniently hide various small operations using private methods. Finally, it’s more convenient to structure all my work and expand the capabilities of kefir when i work on `Kefir` class.
+# What worries me
+I want to talk a little about what I don't like about kefir itself.
+1. All in one file. It was convenient until it began to take 200+ lines of code. Everything that interferes is poked here and it is better to create a package divided into logical parts (reprs, exceptions, main, etc.)
+2. A lot of similar code. Just insanely many repetitions! This violates the DRY and even if you don't know about it, the code looks bad
+3. Low level of readability. This does not contradict [this](https://github.com/Yourun-proger/kefir/wiki/Docs#no-typehints) (it is possible to read the code in principle, but it takes a little work on it) and not a duplicate of this. We just need refactoring with more understandable names of variables and functions. It is also worth taking out some code in a function to improve readability. In the future, pre-commit hooks can be added.
+# Reports about problems
+Have a small note about kefir problems or a bug in the behavior or code of kefir? Write in the discussion of kefir!
+More serious notes are best sent to issues.
+Don't be shy, kefir needs feedback!
 # About documentation
 I tried very hard while writing this, but I find the documentation very illogical and difficult to understand. I hope you leave your feedback on the documentation [here](https://github.com/Yourun-proger/kefir/discussions/3) to help me improve it or even rewrite some of its fragments. Also, in the near future i want to write a separate tutorial on kefir, in which I will touch upon all aspects of its use (01/03/2022) When i do it, i will attach a link. Soon!
