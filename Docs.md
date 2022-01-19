@@ -372,6 +372,7 @@ I want to talk a little about what I don't like about kefir itself.
 1. All in one file. It was convenient until it began to take 200+ lines of code. Everything that interferes is poked here and it is better to create a package divided into logical parts (reprs, exceptions, main, etc.)
 2. A lot of similar code. Just insanely many repetitions! This violates the DRY and even if you don't know about it, the code looks bad
 3. Low level of readability. This does not contradict [this](https://github.com/Yourun-proger/kefir/wiki/Docs#no-typehints) (it is possible to read the code in principle, but it takes a little work on it) and not a duplicate of this. We just need refactoring with more understandable names of variables and functions. It is also worth taking out some code in a function to improve readability. In the future, pre-commit hooks can be added.
+4. Still need to make (de)serialization more flexible for `datetime.datetime` objects.
 # Reports about problems
 Have a small note about kefir problems or a bug in the behavior or code of kefir? Write in the discussion of kefir!
 More serious notes are best sent to issues.
