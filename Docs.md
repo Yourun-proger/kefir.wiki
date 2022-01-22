@@ -10,7 +10,7 @@ Yes, but there are some differences in my framework (whether this is a plus or a
 1. It is ~ 3 times faster than marshmallow! See [benchmark](https://github.com/Yourun-proger/kefir/blob/main/benchmark.py).
 2. Its syntax is clearer, simplifies routine work in many ways. Sometimes you don't even need to do anything extra
 3. It uses OOP. More [here](https://github.com/Yourun-proger/kefir/wiki/Docs#oop-based)
-4. There is [support for Flask out of the box](https://github.com/Yourun-proger/kefir/wiki/Docs#working-with-flask-view-functions)
+4. There is [support for Flask/FastAPI out of the box](https://github.com/Yourun-proger/kefir/wiki/Docs#working-with-flask-view-functions)
 
 # I want to get it now!
 for installing follow this commands:
@@ -191,7 +191,7 @@ def view_func(...):
     return kef.dump(some)
 ```
 Although under the hood here the flask simply [uses `jsonify`](https://github.com/pallets/flask/blob/main/src/flask/app.py#L1708), which in this case is similar to using `json.dumps` in the kefir decorator.
-# Working with Flask view-functions
+# Working with Flask/FastAPI view-functions
 I really love Flask, so I made a special decorator - @dump_route, which converts the returned result to json. This can be useful for building APIs.
 Look at this example of using, what i copy-pasted from docstring 😏:
 ```py
@@ -206,10 +206,22 @@ def user_view(user_id):
 What we see here? Function returns a raw sqlalchemy model, but this decorator changes it and dump to json this model.
 ## WARNING
 `@kef.dump_route` must be enter `@app.route` and view-function for correct work!
-## Where is `FastAPI` support?
-I know that many people like to use `FastAPI` and would like to see something like this, instead of pydantic-models. I do not know how realizable it is at all, but i will try to do it (i will clarify how much it is tied to `pydantic`). Let's see.
+## Fast API support
+This decorator also works for fastapi. BUT in order for everything to work correctly, you need to correctly configure the Kefir object:
+```py
+from fastapi import FastAPI
+from kefir import Kefir
+
+app = FastAPI(...)
+kef = Kefir(used='fastapi')
+@app.get('/')
+@kef.dump_route
+def main():
+    return SomeObject(...)
+```
+In short, when initializing, you need to specify `used='fastapi'`. You don't need to do this for flask, since `used='flask'` is the default
 ## That is, it needs to be prescribed everywhere for each view-functions separately?
-Today, YES. I realized that this is inconvenient and stupid. Maybe I'll do something like `kef.use_app(app_instance)` that works for both Flask and may be for FastAPI too. This will probably not be expected soon. Closer to version 0.2
+Today, YES. I realized that this is inconvenient and stupid. I'll create a something like `DumpMiddleware` for simplify work.
 # Deserialization
 Also, using kefir, you can turn a dictionary into an object (deserialization). It's not too hard
 ## `Load` function
