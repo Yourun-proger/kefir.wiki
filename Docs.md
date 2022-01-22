@@ -10,7 +10,7 @@ Yes, but there are some differences in my framework (whether this is a plus or a
 1. It is ~ 3 times faster than marshmallow! See [benchmark](https://github.com/Yourun-proger/kefir/blob/main/benchmark.py).
 2. Its syntax is clearer, simplifies routine work in many ways. Sometimes you don't even need to do anything extra
 3. It uses OOP. More [here](https://github.com/Yourun-proger/kefir/wiki/Docs#oop-based)
-4. There is [support for Flask/FastAPI out of the box](https://github.com/Yourun-proger/kefir/wiki/Docs#working-with-flask-view-functions)
+4. There is [support for Flask/FastAPI out of the box](https://github.com/Yourun-proger/kefir/wiki/Docs#working-with-flaskfastapi-view-functions)
 
 # I want to get it now!
 for installing follow this commands:
