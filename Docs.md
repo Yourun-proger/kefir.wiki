@@ -220,6 +220,10 @@ def main():
     return SomeObject(...)
 ```
 In short, when initializing, you need to specify `used='fastapi'`. You don't need to do this for flask, since `used='flask'` is the default
+## Async support
+Now kefir does not support FastAPI and Flask (since 2.0)asynchronous views. I want to better understand and understand asynchrony in principle and how to work with it in Python in particular. I could mindlessly copy-paste the code i need from any source, but i don't want to end up like this.
+
+Also, I can't make a decorator synchronous or asynchronous at the same time. In the future, during initialization, Kefir will take another *mode* parameter, it can be an *"async"* or *"sync"* string. Then there will be an abstract factory to make a class depending on this and other parameters.
 ## That is, it needs to be prescribed everywhere for each view-functions separately?
 Today, YES. I realized that this is inconvenient and stupid. I'll create a something like `DumpMiddleware` for simplify work.
 # Deserialization
