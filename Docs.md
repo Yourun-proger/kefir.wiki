@@ -205,7 +205,7 @@ def user_view(user_id):
 ```
 What we see here? Function returns a raw sqlalchemy model, but this decorator changes it and dump to json this model.
 ## WARNING
-`@kef.dump_route` must be enter `@app.route` and view-function for correct work!
+`@kef.dump_route` must be between `@app.route` and view-function for correct work!
 ## Fast API support
 This decorator also works for fastapi. BUT in order for everything to work correctly, you need to correctly configure the Kefir object:
 ```py
