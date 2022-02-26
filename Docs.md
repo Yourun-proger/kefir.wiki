@@ -43,7 +43,8 @@ cd kefir
 pip install -e .
 ```
 
-So far, there is no kefir on [PyPI](https://pypi.org/), so you need to install it in *editable* mode using the -e option, which installs my module into your virtual environment through its `setup.py` file
+So far, there is no kefir on [PyPI](https://pypi.org/), so you need to install it in *editable* mode using the -e option, which installs my module into your virtual environment through its `setup.py` file.
+Also i see that the name **kefir** is occupied in the PyPI space, so it will be set through a different name, but directly in the code you can refer to it as **kefir**.
 ## Thanks for download)
 Im glad what you installed my kefir
 # How to work with this?
@@ -123,7 +124,6 @@ We work on some API. We need to make `GET /users/<int:user_id>` endpoint, that r
 ```json
 {
   "email": "liam.bolb@bob",
-  "url": "api/users/1024",
   "orders": [{"address": "la rue",
              "date": "26.01.2021",
              "price": 42,
@@ -144,9 +144,6 @@ class UserRepr(Repr):
     names_map = {
         'mail': 'email'
     }
-    extra = {
-        'url': 'api/users/<id>'
-    }
     look = ['email']
     validate = ['email']
 
@@ -160,12 +157,9 @@ class UserRepr(Repr):
 Yes, that's all! Let's take a closer look...
 ### About fields
 * `ignore` - list of attrs names for ignoring.
-* `extra` - dict, where key - name of new attr, value - string.
-#### Using object variable in `extra` field
-Very often it is necessary to form a new field using the values of the existing ones. It's easy to build in. You just need to write the name of the attribute, framed on both sides `<` and `>` like in code example
 * `names_map` - dict, where key - attrname, value - new name in representation.
 #### WARNING
-When you change name in names_map, you need use new name in `validate` and `look` fields and functions!!
+When you change name in `names_map`, you need use new name in `validate` and `look` fields and functions!!
 * `look` - list of attrs names for format it on representation
 * `validate` - list of attrs names for validation
 
@@ -223,7 +217,7 @@ In short, when initializing, you need to specify `used='fastapi'`. You don't nee
 ## Async support
 Now kefir does not support FastAPI and Flask (since 2.0)asynchronous views. I want to better understand and understand asynchrony in principle and how to work with it in Python in particular. I could mindlessly copy-paste the code i need from any source, but i don't want to end up like this.
 
-Also, I can't make a decorator synchronous or asynchronous at the same time. In the future, during initialization, Kefir will take another *mode* parameter, it can be an *"async"* or *"sync"* string. Then there will be an abstract factory to make a class depending on this and other parameters.
+It's a bit tricky for me... I just want to clarify that the kefir will have a `mode` parameter, which indicates which view functions the kefir should work with in this decorator. It does not mean that the `dump` and `load` methods will be asynchronous. However, I have gained experience and can make kefir completely asynchronous too. Just tell me your opinion on the github discussion so that I know how to prioritize.
 ## That is, it needs to be prescribed everywhere for each view-functions separately?
 Today, YES. I realized that this is inconvenient and stupid. I'll create a something like `DumpMiddleware` for simplify work.
 # Deserialization
@@ -385,10 +379,10 @@ Why not just make an only dump function in the module, for example? It's easier!
 Now i understand that it will be inconvenient. In the future, kefir will have several specials. parameters to intelligently configure it for something specific or to simplify some routine things. It is worth adding that you may need to have several differently customized Kefir objects. Also, inside the class, i can more conveniently hide various small operations using private methods. Finally, it’s more convenient to structure all my work and expand the capabilities of kefir when i work on `Kefir` class.
 # What worries me
 I want to talk a little about what I don't like about kefir itself.
-1. All in one file. It was convenient until it began to take 200+ lines of code. Everything that interferes is poked here and it is better to create a package divided into logical parts (reprs, exceptions, main, etc.)
-2. A lot of similar code. Just insanely many repetitions! This violates the DRY and even if you don't know about it, the code looks bad
-3. Low level of readability. This does not contradict [this](https://github.com/Yourun-proger/kefir/wiki/Docs#no-typehints) (it is possible to read the code in principle, but it takes a little work on it) and not a duplicate of this. We just need refactoring with more understandable names of variables and functions. It is also worth taking out some code in a function to improve readability. In the future, pre-commit hooks can be added.
-4. Still need to make (de)serialization more flexible for `datetime.datetime` objects.
+1. ~All in one file. It was convenient until it began to take 200+ lines of code. Everything that interferes is poked here and it is better to create a package divided into logical parts (reprs, exceptions, main, etc.).~ Okay now, i fixed it.
+2. A lot of similar code. Just insanely many repetitions! This violates the DRY and even if you don't know about it, the code looks bad :/
+3. Low level of readability. This does not contradict [this](https://github.com/Yourun-proger/kefir/wiki/Docs#no-typehints) (it is possible to read the code in principle, but it takes a little work on it) and not a duplicate of 2. Code just needs refactoring with more understandable names of variables and functions. It is also worth taking out some code in a function to improve readability. In the future, `pre-commit` hooks can be added.
+4. Still need to make (de)serialization more flexible for `datetime.datetime` objects. UPD: Now i added basic support for datetime objects, but not for SQLAlchemy models.
 # Reports about problems
 Have a small note about kefir problems or a bug in the behavior or code of kefir? Write in the discussion of kefir!
 More serious notes are best sent to issues.
