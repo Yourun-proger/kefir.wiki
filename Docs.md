@@ -4,7 +4,7 @@ This time docs for kefir. May be soon on the RTD...
 
 Here you can find useful information about `Kefir`: using, philosophy, pros and cons
 # What is it?
-***Kefir*** - new framework for convert complex/SQLAlchemy object to python dict (dumping) and . It's easy to learn and setup.
+***Kefir*** - new framework for (de)serialization of SQLAlchemy models and complex objects. It's easy to learn and setup.
 # It's cool, but there are already `marshmallow`, `pydantic` e.t.c.
 Yes, but there are some differences in my framework (whether this is a plus or a minus - it's up to you!).
 1. It is ~ 3 times faster than marshmallow! See [benchmark](https://github.com/Yourun-proger/kefir/blob/main/benchmark.py).
