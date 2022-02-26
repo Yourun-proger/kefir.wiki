@@ -24,13 +24,16 @@ git clone https://github.com/Yourun-proger/kefir.git
 This command just copy my repo to your project folder for installing kefir. Also you can upload a archive and continue work on plan
 ## Create and activate virtual env
 
-```bash
-python -m venv env
-env\Scripts\activate
+Windows
+```cmd
+> py -m venv env
+> env\Scripts\activate
 ```
-
-*NOTE*: On Unix-based OS use `. env/bin/activate`
-
+Linux/MacOS
+```bash
+$ python3 -m venv env
+$ . env/bin/activate
+```
 ## Go to kefir directory
 
 ```bash
