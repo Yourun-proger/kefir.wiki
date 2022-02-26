@@ -383,6 +383,7 @@ I want to talk a little about what I don't like about kefir itself.
 2. A lot of similar code. Just insanely many repetitions! This violates the DRY and even if you don't know about it, the code looks bad :/
 3. Low level of readability. This does not contradict [this](https://github.com/Yourun-proger/kefir/wiki/Docs#no-typehints) (it is possible to read the code in principle, but it takes a little work on it) and not a duplicate of 2. Code just needs refactoring with more understandable names of variables and functions. It is also worth taking out some code in a function to improve readability. In the future, `pre-commit` hooks can be added.
 4. Still need to make (de)serialization more flexible for `datetime.datetime` objects. UPD: Now i added basic support for datetime objects, but not for SQLAlchemy models.
+5. `extra` Repr field. I have removed it for now. I need to better define what it will be and how it will be implemented.
 # Reports about problems
 Have a small note about kefir problems or a bug in the behavior or code of kefir? Write in the discussion of kefir!
 More serious notes are best sent to issues.
