@@ -380,11 +380,13 @@ This project uses pure Python and no more. There is no sqlalchemy in the depende
 ## OOP based
 Why not just make an only dump function in the module, for example? It's easier! Initially (as you can see from the commits) I thought so too. 
 Now i understand that it will be inconvenient. In the future, kefir will have several specials. parameters to intelligently configure it for something specific or to simplify some routine things. It is worth adding that you may need to have several differently customized Kefir objects. Also, inside the class, i can more conveniently hide various small operations using private methods. Finally, it’s more convenient to structure all my work and expand the capabilities of kefir when i work on `Kefir` class.
+## Only SQLAlchemy ORM support
+Why? Well, simply because I like this ORM more than others with its architecture and philosophy. It is used by most Python programmers. Well, as a last resort, I will come up with some kind of `ORM_Adapter` class so that you can safely apply (de)serialization in kefir to a specific ORM.
 # What worries me
 I want to talk a little about what I don't like about kefir itself.
 1. ~All in one file. It was convenient until it began to take 200+ lines of code. Everything that interferes is poked here and it is better to create a package divided into logical parts (reprs, exceptions, main, etc.).~ Okay now, i fixed it.
 2. A lot of similar code. Just insanely many repetitions! This violates the DRY and even if you don't know about it, the code looks bad :/
-3. Low level of readability. This does not contradict [this](https://github.com/Yourun-proger/kefir/wiki/Docs#no-typehints) (it is possible to read the code in principle, but it takes a little work on it) and not a duplicate of 2. Code just needs refactoring with more understandable names of variables and functions. It is also worth taking out some code in a function to improve readability. In the future, `pre-commit` hooks can be added.
+3. Low level of readability. This does not contradict [this](https://github.com/Yourun-proger/kefir/wiki/Docs#no-typehints) (it is possible to read the code in principle, but it takes a little work on it) and not a duplicate of 2. Code just needs refactoring with more understandable names of variables and functions. It is also worth taking out some code in a function to improve readability.  Also `pre-commit` hooks can be added in a future.
 4. Still need to make (de)serialization more flexible for `datetime.datetime` objects. UPD: Now i added basic support for datetime objects, but not for SQLAlchemy models.
 5. `extra` Repr field. I have removed it for now. I need to better define what it will be and how it will be implemented.
 # Reports about problems
