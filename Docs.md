@@ -368,6 +368,17 @@ print(kef.load({'date':'21.12.2112'}, A))
 >>> A(datetime.datetime(2112, 12, 21, 0, 0))
 ```
 Not bad, right?
+# More notes
+This section of the documentation will provide a little note for users of kefir ~and for its creator, because it's all just a rubber duck method?~
+1. Don't panic about `from kefir import *`
+I registered the variable `__all__`, where only what you need is indicated: the Kefir and Repr classes, so the entire kefir namespace, along with everything you don’t need, will not be imported.
+2. How it works?
+Yes, it's actually pretty easy. It's so simple that I encourage you to make your own kefir - better and stronger. Well, or send PR;)
+When kefir is created, nothing in it is initialized. Its `__new__` method just **twitches**, inside which the kefir factory is launched. If the mode parameter == "sync", then the factory will make synchronous kefir according to the specified parameters. If async, well, guess yourself). Right now, make an instance of the Kefir class and check its type. You will not see `kefir.Kefir`, you will see `kefir.SyncKefir` (and in the future you will see AsyncKefir). So, well, the object itself seems to have been sorted out.
+To be continued....
+3. I don’t know, maybe i shouldn’t write about it in such detail, everything seems to be clear from the code ... But okay, let it be
+4. Is kefir a gun for ants?
+Well, it didn't. Well, as a suggestion, you can create a `to_dict` method inside your class that describes a model or object, where you can write the serialization code in a format convenient for you. Perhaps you just need `object.__dict__` or `vars(object)`. Frankly speaking, maybe kefir is a bad solution for projects? Will the developers using it write bad code or make a bad project structure to insert kefir? I do not know. I have no commercial experience in software development, but I just study development on my own for 2-3 years, which is not enough. Maybe the project turned out to be immature, because I myself am still green? Maybe. But I've gone too far. The project will develop and mature, just like me in the IT world. I hope I don't wake up with the feeling that the project is "stillborn"...
 # Design aspects
 ## No typehints
 Now this topic is quite popular and widely discussed. Most projects use them. I'm not going to do this because:
