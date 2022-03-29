@@ -11,6 +11,9 @@ Yes, but there are some differences in my framework (whether this is a plus or a
 2. Its syntax is clearer, simplifies routine work in many ways. Sometimes you don't even need to do anything extra
 3. It uses OOP. More [here](https://github.com/Yourun-proger/kefir/wiki/Docs#oop-based)
 4. There is [support for Flask/FastAPI out of the box](https://github.com/Yourun-proger/kefir/wiki/Docs#working-with-flaskfastapi-view-functions)
+5. It is written in pure Python and has no dependencies, which is very convenient for projects of any level of complexity. 
+
+A small clarification: Kefir has dependencies for development and support of the project, but does not have dependencies in the code itself.
 
 # I want to get it now!
 for installing follow this commands:
