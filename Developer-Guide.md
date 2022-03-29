@@ -6,8 +6,20 @@ In the beginning, just follow the instructions from [here](https://github.com/Yo
 just touch *Fork* button
 ## Clone your fork from github
 ```bash
-git clone https://github.com/{your_name}/kefir.git
+git clone https://github.com/Yourun-proger/kefir.git
 cd kefir
+```
+## Add fork origin
+```bash
+git remote add fork https://github.com/{your_name}/kefir.git
+```
+## Receive fresh changes
+```bash
+git fetch origin
+```
+## Create your own branch
+```bash
+git checkout -b your_branch
 ```
 ## Enable venv
 On Windows:
@@ -67,7 +79,7 @@ Then you save message only for first commit, others delete right now!
 
 and finally:
 ```bash
-git push -f origin your_branch
+git push -f fork your_branch
 ```
 # Congrats! Your pull request was merged (closed)
-Good xp for you
+Good xp for you and for me
