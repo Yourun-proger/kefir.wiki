@@ -1,5 +1,5 @@
 # Developer Guide
-A guide for me, and later for everyone who wants to contribute to kefir, how to properly contribute kefir.
+A guide for me, and for everyone who wants to contribute to kefir, how to properly contribute kefir.
 # First-time setup
 In the beginning, just follow the instructions from [here](https://github.com/Yourun-proger/kefir/wiki/Docs#i-want-to-get-it-now). But I'll still reproduce.
 ## Fork my kefir from github
