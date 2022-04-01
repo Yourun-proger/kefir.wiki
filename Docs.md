@@ -297,7 +297,7 @@ Traceback (most recent call last):
     raise NeedReprException(
 kefir.NeedReprException:
 This object with the nested data.
-Add Repr for <class '__main__.B'> class!
+Add Repr for `B` class!
 In Repr, `a` field must be added to `loads` dict
 ```
 Kefir threw an exception! What we need to do? 
@@ -333,6 +333,36 @@ It's simple, but you need to make a few clarifications.
 ## Remarks about this function
 1. Exactly the same behavior with `dump` method, when `names_map` is declared. This is only important if you are using sqlalchemy models where correct naming is important.
 2. Validation occurs before the final creation of the object. If any of the passed values is invalid, a `DeserializationException` exception is thrown.
+## Create objects from `json` file
+Yes, you can. Just type something like this:
+```py
+some = kef.load('your_file.json', SomeCLS)
+```
+Do not forget to specify the .json extension, otherwise the kefir will get angry:
+```py
+wrong = kef.load('your_file', SomeCLS)
+>>>
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "x/x/x/xxx.py", line 137, in load
+    raise ValueError(
+ValueError:
+If you want to feed me a json file,
+please change/add the .json extension.
+```
+And do not forget to create your json file:
+```py
+not_found = kef.load('not_to_be.json', SomeCLS)
+>>>
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "x/x/x/xxx.py", line 132, in load
+    raise ValueError(
+ValueError:
+Where is json file?!
+I can't found it here: "3.json"
+```
+I don’t know if anyone needs it, but let it be a killer-feature)
 # Correct handling of `datetime.datetime` values
 This is a very common type for working with date and time, but its (de)serialization is a separate item for documentation, since there are fundamental differences from the other
 ## Serialize it
