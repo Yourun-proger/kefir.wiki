@@ -333,6 +333,11 @@ It's simple, but you need to make a few clarifications.
 ## Remarks about this function
 1. Exactly the same behavior with `dump` method, when `names_map` is declared. This is only important if you are using sqlalchemy models where correct naming is important.
 2. Validation occurs before the final creation of the object. If any of the passed values is invalid, a `DeserializationException` exception is thrown.
+## Allow dict as dict, not an object
+I don't know who really needs it. I needed it [here](https://gist.github.com/Yourun-proger/f71724cffd95393d105df3b1ed88885b) (which was otherwise optional), which may not make sense, but I'm experimenting I don't care!!1
+```py
+new = kef.load({'my_dict':{'x':3, 'y':4}, 'arg': 42}, SomeCLS, allow_dict=True)
+```
 ## Create objects from `json` file
 Yes, you can. Just type something like this:
 ```py
