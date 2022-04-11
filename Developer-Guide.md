@@ -37,9 +37,9 @@ $ . env/bin/activate
 py -m pip install -U pip setuptools
 ```
 On Unix-based you need `python` or `python3` instead of `py`
-## Install dev deps
+## Install tox
 ```bash
-pip install -r dev-requirements.txt
+pip install tox==3.24.5
 ```
 That's all about setup
 # Git flow
@@ -51,14 +51,20 @@ That's all about setup
 
 True 2. 
 
-Run test workflow:
+## Run test workflow:
 ```bash
-black kefir/ tests.py
-flake8 kefir/ tests.py --ignore E501
-py -m unittest
+$ tox -e py{your_version}
 ```
-If all is OK go to 3
-
+your_version = 38 if you have 3.8 e.t.c.
+## Run linters
+```bash
+$ tox -e lint
+```
+If not all is ok run black:
+```bash
+$ tox -e format
+```
+## Commit and push
 3. Commit changes with good commit message (len <= 35)
 
 4. Push it to branch or to main =_=
