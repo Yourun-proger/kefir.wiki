@@ -224,6 +224,10 @@ In short, when initializing, you need to specify `used='fastapi'`. You don't nee
 Now kefir does not support FastAPI and Flask (since 2.0)asynchronous views. I want to better understand and understand asynchrony in principle and how to work with it in Python in particular. I could mindlessly copy-paste the code i need from any source, but i don't want to end up like this.
 
 It's a bit tricky for me... I just want to clarify that the kefir will have a `mode` parameter, which indicates which view functions the kefir should work with in this decorator. It does not mean that the `dump` and `load` methods will be asynchronous. However, I have gained experience and can make kefir completely asynchronous too. Just tell me your opinion on the github discussion so that I know how to prioritize.
+
+UPD: 10.08.2022
+
+Now everything is different. Kefir doesn't need to know this. Kefir focuses on a framework plugin that...
 ## That is, it needs to be prescribed everywhere for each view-functions separately?
 Today, YES. I realized that this is inconvenient and stupid. I'll create a something like `DumpMiddleware` for simplify work.
 
